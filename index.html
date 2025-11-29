@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>내 소개 페이지</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: skyblue;
+        color: white;
+        font-family: sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    #menu { display: flex; align-items: center; gap: 50px; }
+    #menu img { width: 200px; border-radius: 50%; border: 3px solid white; }
+    .buttons { display: flex; flex-direction: column; gap: 20px; }
+    button {
+        background: none;
+        border: 2px solid white;
+        padding: 15px 30px;
+        font-size: 22px;
+        color: white;
+        cursor: pointer;
+        border-radius: 8px;
+    }
+    button:hover { background: rgba(255,255,255,0.2); }
+    .page { display: none; padding-top: 150px; text-align: center; }
+</style>
+</head>
+<body>
+
+<div id="menu">
+    <img scr="졸업사진.jpg" alt="내 사진">
+    <div class="buttons">
+        <button onclick="showPage('intro')">자기소개</button>
+        <button onclick="showPage('contact')">연락처</button>
+    </div>
+</div>
+
+<div id="intro" class="page">
+    <h2>이름:성제현</h2>
+    <p>출생:2005년 4월 14일 (용인 수지)</p>
+    <p>학력: 개일초 구룡중 중동고.</p>
+    <button onclick="backMenu()">뒤로가기</button>
+</div>
+
+<div id="contact" class="page">
+    <h2>연락처</h2>
+    <p>Email: jehyunseong0414@gmail.com</p>
+    <p>Instagram: @tjdwpgus</p>
+    <button onclick="backMenu()">뒤로가기</button>
+</div>
+
+<script>
+function showPage(page) {
+    document.getElementById("menu").style.display = "none";
+    document.getElementById(page).style.display = "block";
+}
+function backMenu() {
+    document.querySelectorAll(".page").forEach(p => p.style.display = "none");
+    document.getElementById("menu").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
